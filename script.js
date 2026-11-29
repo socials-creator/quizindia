@@ -1265,7 +1265,7 @@
   function openDrawer(open) { $('info-drawer').classList.toggle('open',open); $('drawer-scrim').classList.toggle('open',open); $('info-drawer').setAttribute('aria-hidden',String(!open)); }
   // ======================= v4.3 additions =======================
   const TROUBLE_KEY='indiaMapQuiz.trouble.v1', STATS_KEY='indiaMapQuiz.stats.v1';
-  const OFFLINE_KEY='indiaMapQuiz.offline.v1', OFFLINE_CACHE='india-map-quiz-v5.1', APP_VERSION='5.1', OFFLINE_MB=26;
+  const OFFLINE_KEY='indiaMapQuiz.offline.v1', OFFLINE_CACHE='india-map-quiz-v5.1.1', APP_VERSION='5.1.1', OFFLINE_MB=26;
   const writeJSON=(k,v)=>{ try { localStorage.setItem(k,JSON.stringify(v)); } catch {} };
   const pointMode=()=>mode==='airports'||mode==='capitals';
   const onRegion=name=>mode==='learn'?(learnTab==='districts'?learnPick(name):lxSelect(name)):handleRegionTap(name);
