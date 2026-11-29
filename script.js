@@ -1620,7 +1620,7 @@
   let offlineBusy=false, offlinePct=0;
   function offlineUrls() {
     const abs=p=>new URL(p,location.href).href, base=REPO_BASES[0];
-    return [...['./','index.html','style.css?v='+APP_VERSION,'script.js?v='+APP_VERSION,'manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','icon-32.png','icon.svg'].map(abs),
+    return [...['./','index.html','style.css?v='+APP_VERSION,'script.js?v='+APP_VERSION,'manifest.webmanifest','icon-192.png','icon-512.png'].map(abs),
       'https://cdn.jsdelivr.net/npm/d3@7','https://cdn.jsdelivr.net/npm/topojson-client@3',
       `${base}/topojson/india.json`, ...[...new Set(Object.values(SLUGS))].map(s=>`${base}/geojson/states/${s}.geojson`)];
   }
