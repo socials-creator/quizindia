@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-  <meta name="theme-color" content="#f2f2f7">
-  <meta name="version" content="4.9">
+  <meta name="theme-color" content="#eef1fb">
+  <meta name="version" content="5.0">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>India Map Quiz — States & Union Territories</title>
-  <link rel="stylesheet" href="style.css?v=4.9">
+  <link rel="stylesheet" href="style.css?v=5.0">
   <link rel="icon" type="image/png" href="icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-maskable.png">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="India Map Quiz home"><span class="brand-mark">🇮🇳</span><span>India Map Quiz</span></a>
+      <a class="brand" href="#" aria-label="India Map Quiz home"><img class="brand-mark" src="icon-192.png" alt="" width="32" height="32"><span>India Map Quiz</span></a>
       <div class="top-actions">
         <button type="button" id="offline-status" class="offline-status" aria-live="polite">Checking</button>
         <button class="icon-btn" id="info-toggle" aria-label="Open information">ⓘ</button>
@@ -24,7 +24,7 @@
     </header>
 
     <section class="home" id="home" aria-label="Choose a mode">
-      <div class="home-hero"><h1>Pick a mode</h1><p>Learn India’s geography one map at a time.</p></div>
+      <div class="home-hero"><span class="hero-kicker">India Map Quiz</span><h1>Pick a mode</h1><p>Learn India’s geography one map at a time.</p></div>
       <nav class="home-list" aria-label="Modes">
         <button type="button" class="home-card" data-mode="country"><span class="hc-icon" aria-hidden="true">🗺️</span><span class="hc-text"><strong>States &amp; UTs</strong><small>Find all 28 states and 8 Union Territories</small></span><span class="hc-chev" aria-hidden="true">›</span></button>
         <button type="button" class="home-card" data-mode="districts"><span class="hc-icon" aria-hidden="true">🏘️</span><span class="hc-text"><strong>Districts</strong><small>Practise the districts of any state or all the UTs</small></span><span class="hc-chev" aria-hidden="true">›</span></button>
@@ -51,8 +51,9 @@
           <div><small>Remaining</small><strong id="remaining">36</strong></div>
           <div><small>Time</small><strong id="timer">0:00</strong></div>
         </div>
+        <div class="hud-bar" aria-hidden="true"><i id="hud-fill"></i></div>
       </div>
-      <div class="history-row"><span class="eyebrow">Last 10</span><ol id="history" class="history-list"><li class="empty-history">No games yet</li></ol></div>
+      <div class="history-row"><span class="last-answer" id="last-answer" aria-live="polite"></span><span class="eyebrow">Last 10</span><ol id="history" class="history-list"><li class="empty-history">No games yet</li></ol></div>
     </section>
 
     <main class="game-layout">
@@ -116,7 +117,7 @@
     <section class="drawer-section"><h3>Map source & reference</h3><p>Clickable boundaries come from the open <a href="https://github.com/udit-001/india-maps-data" target="_blank" rel="noopener">india-maps-data</a> GeoJSON/TopoJSON collection. Official names and the national political-map reference follow Survey of India and Government of India sources.</p><p><a href="https://surveyofindia.gov.in/pages/political-map-of-india" target="_blank" rel="noopener">Survey of India — Political Map of India ↗</a></p><p><a href="https://www.mha.gov.in/union-territories-divisions" target="_blank" rel="noopener">Ministry of Home Affairs — Union Territories ↗</a></p></section>
     <section class="drawer-section"><h3>Map note</h3><p>This is an educational pointing game, not a legal or survey-grade boundary product. District boundaries and names may not reflect the very latest reorganisations. Tap the status chip at the top (“Online · save offline”) once to download the app and every map (about 26 MB) so it works without internet; this needs https, such as GitHub Pages. River lines are simplified Natural Earth data; mountain crest lines and lake outlines are approximate.</p></section>
     <div class="best-score"><span class="eyebrow">BEST SCORE · THIS MODE</span><strong id="best-score">—</strong><small id="best-label">No completed rounds yet</small></div>
-  <p class="version-note">India Map Quiz · v4.9</p>
+  <p class="version-note">India Map Quiz · v5.0</p>
   </aside>
 
   <div class="result-overlay" id="result-overlay" aria-hidden="true">
@@ -126,6 +127,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
-  <script src="script.js?v=4.9"></script>
+  <script src="script.js?v=5.0"></script>
 </body>
 </html>

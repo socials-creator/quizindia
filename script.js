@@ -327,12 +327,12 @@
   function updateStats() {
     const total=listForMode().length, done=found.size+missed.size, left=Math.max(0,total-done);
     $('found').textContent=found.size; $('missed').textContent=`${mistakes} / ${MAX_MISSES}`; $('remaining').textContent=total?left:'—';
-    $('progress-label').textContent=total?`${found.size} / ${total}`:'0 / —'; $('progress-fill').style.width=`${total?found.size/total*100:0}%`;
+    $('progress-label').textContent=total?`${found.size} / ${total}`:'0 / —'; $('progress-fill').style.width=`${total?found.size/total*100:0}%`; const hf=$('hud-fill'); if (hf) hf.style.width=`${total?found.size/total*100:0}%`;
   }
   function addRecent(name,ok) {
     const ol=$('recent-answers'); if (ol.children.length===1 && ol.firstElementChild.textContent==='Answers will appear here.') ol.innerHTML='';
     const li=document.createElement('li'), mark=document.createElement('span'), label=document.createElement('span');
-    mark.className='answer-mark'+(ok?'':' wrong'); mark.textContent=ok?'✓':'×'; label.textContent=name; li.append(mark,label); ol.prepend(li);
+    mark.className='answer-mark'+(ok?'':' wrong'); mark.textContent=ok?'✓':'×'; label.textContent=name; li.append(mark,label); ol.prepend(li); const la=$('last-answer'); if (la) { la.textContent=`${ok?'✓':'×'} ${name}`; la.className='last-answer '+(ok?'ok':'bad'); }
     while(ol.children.length>8)ol.lastElementChild.remove();
   }
   function showPrompt() {
@@ -363,10 +363,9 @@
     const missing=pool.filter(n=>!featureByName.has(n));
     if (missing.length) {toast(`Map data missing: ${missing.join(', ')}`);console.warn('Unmatched map regions',missing);return;}
     gameId++; queue=d3.shuffle([...pool]); found=new Set(); missed=new Set(); mistakes=0; roundActive=true; current=null; awaiting=false; hideCaption(); startTimer();
-    $('recent-answers').innerHTML='<li>Answers will appear here.</li>';
+    $('recent-answers').innerHTML='<li>Answers will appear here.</li>'; { const la=$('last-answer'); if (la) { la.textContent=''; la.className='last-answer'; } }
     mapGroup.selectAll('.region, .airport-node, .nat-node, .outline-shape, .base-region, .lk-isl').classed('found',false).classed('missed',false).classed('target-reveal',false);
     $('map-message').textContent=mode==='outlines'?'Round in progress · type the plate code':`Round in progress · tap a ${noun()}`; updateStats(); nextQuestion(); resetMapView();
-    if (mode==='outlines' && window.matchMedia('(hover:none) and (pointer:coarse)').matches) { const p=document.querySelector('.map-panel'); if (p) window.scrollTo({top:Math.max(0,p.getBoundingClientRect().top+window.scrollY-62),behavior:'smooth'}); }
   }
   function nextQuestion() {
     if (!roundActive) return;
@@ -1239,14 +1238,14 @@
     try { localStorage.setItem(MODE_KEY,JSON.stringify({mode})); } catch {}
     gameId++; stopTimer(); renderTimer(0); roundActive=false; current=null; queue=[]; found=new Set(); missed=new Set(); mistakes=0; awaiting=false; hideCaption(); resetCodeInput(false);
     $('result-overlay').classList.remove('open'); $('result-overlay').setAttribute('aria-hidden','true');
-    $('recent-answers').innerHTML='<li>Answers will appear here.</li>';
+    $('recent-answers').innerHTML='<li>Answers will appear here.</li>'; { const la=$('last-answer'); if (la) { la.textContent=''; la.className='last-answer'; } }
     applyModeUI(); renderBest(); renderReview(); loadMap();
     if (wasActive) toast('Round ended · mode changed');
   }
   function openDrawer(open) { $('info-drawer').classList.toggle('open',open); $('drawer-scrim').classList.toggle('open',open); $('info-drawer').setAttribute('aria-hidden',String(!open)); }
   // ======================= v4.3 additions =======================
   const TROUBLE_KEY='indiaMapQuiz.trouble.v1', STATS_KEY='indiaMapQuiz.stats.v1';
-  const OFFLINE_KEY='indiaMapQuiz.offline.v1', OFFLINE_CACHE='india-map-quiz-v4.9', APP_VERSION='4.9', OFFLINE_MB=26;
+  const OFFLINE_KEY='indiaMapQuiz.offline.v1', OFFLINE_CACHE='india-map-quiz-v5.0', APP_VERSION='5.0', OFFLINE_MB=26;
   const writeJSON=(k,v)=>{ try { localStorage.setItem(k,JSON.stringify(v)); } catch {} };
   const pointMode=()=>mode==='airports'||mode==='capitals';
   const onRegion=name=>mode==='learn'?(learnTab==='districts'?learnPick(name):lxSelect(name)):handleRegionTap(name);
@@ -1276,7 +1275,7 @@
   function renderReview() {
     const b=$('review-btn'); if (!b) return;
     const n=troubleList().length;
-    b.hidden=!n; b.textContent=`Review mistakes (${n})`;
+    b.hidden=!n; b.textContent=`↺ Review (${n})`;
   }
   function renderProgress() {
     const box=$('progress-panel'); if (!box) return;
@@ -1620,7 +1619,7 @@
   let offlineBusy=false, offlinePct=0;
   function offlineUrls() {
     const abs=p=>new URL(p,location.href).href, base=REPO_BASES[0];
-    return [...['./','index.html','style.css?v='+APP_VERSION,'script.js?v='+APP_VERSION,'manifest.webmanifest','icon-192.png','icon-512.png'].map(abs),
+    return [...['./','index.html','style.css?v='+APP_VERSION,'script.js?v='+APP_VERSION,'manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png'].map(abs),
       'https://cdn.jsdelivr.net/npm/d3@7','https://cdn.jsdelivr.net/npm/topojson-client@3',
       `${base}/topojson/india.json`, ...[...new Set(Object.values(SLUGS))].map(s=>`${base}/geojson/states/${s}.geojson`)];
   }
@@ -1701,14 +1700,14 @@
   function showHome() {
     document.body.dataset.view='home';
     document.querySelectorAll('.home-card').forEach(c=>{ if (c.dataset.mode===mode&&mapStarted) c.dataset.last='1'; else delete c.dataset.last; });
-    window.scrollTo(0,0);
+    window.scrollTo(0,0); document.querySelector('.home')?.scrollTo?.(0,0);
   }
   function openMode(m) {
     document.body.dataset.view='play';
     try { localStorage.setItem(MODE_KEY,JSON.stringify({mode:m})); } catch {}
     if (m!==mode) { mapStarted=true; setMode(m); }
     else if (!mapStarted) { mapStarted=true; applyModeUI(); renderBest(); loadMap(); }
-    window.scrollTo(0,0);
+    window.scrollTo(0,0); document.querySelector('.home')?.scrollTo?.(0,0);
   }
   function initUX() {
     document.querySelectorAll('.home-card').forEach(c=>c.addEventListener('click',()=>openMode(c.dataset.mode)));
